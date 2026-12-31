@@ -1,4 +1,4 @@
-import { writeFile, appendFile, readFile } from "fs/promises";
+import { writeFile, appendFile, readFile, unlink } from "fs/promises";
 
 const readData = async (filename) => {
   try {
@@ -38,5 +38,18 @@ const deleteData = async (filename) => {
 };
 // If a function uses await keyword then the function must be asynchronous.
 
-const data = await readData("file4.js");
-console.log(data);
+const FILE = "demo.txt";
+
+// CREATE
+await writeData(FILE, "line 1: created by writeFile");
+console.log(await readData(FILE));
+
+// UPDATE
+await appendData(FILE, "\nline 2: added by appendFile");
+console.log(await readData(FILE));
+
+// DELETE
+await deleteData(FILE);
+
+// READ again -> file is gone, so readData prints the error
+await readData(FILE);

@@ -47,6 +47,22 @@ const removeFromCart = async (id) => {
   }
 };
 
+const updateQty = async (id, qty) => {
+  if (!Number.isInteger(qty) || qty < 1) {
+    console.log("Quantity must be a whole number, 1 or more");
+    return;
+  }
+  const data = await getCart();
+  const item = data.find((item) => item.id === id);
+  if (!item) {
+    console.log(`Product with id ${id} not found`);
+    return;
+  }
+  item.qty = qty;
+  await saveCart(data);
+  console.log(`Quantity of ${item.name} is now ${qty}`);
+};
+
 const main = async () => {
   let choice;
   const cin = readline.createInterface({ input: stdin, output: stdout });
@@ -77,28 +93,15 @@ const main = async () => {
 
         break;
       case 3:
-        {
-          let idInput = await cin.question("Enter product id to remove:");
-          const id = Number(idInput.trim());
-          const myCart = await getCart();
-          const idx = myCart.findIndex((item) => item.id === id);
-          if (idx === -1) {
-            console.log(`Product with id ${id} not found`);
-          } else {
-            const removed = myCart.splice(idx, 1)[0];
-            await saveCart(myCart);
-            console.log(
-              `Removed product ${removed.name} (id ${removed.id}) from cart`
-            );
-          }
-        }
-        break;
-      case 3:
-        let pid=await cin.question("Enter product id to remove:");
+        let pid = await cin.question("Enter product id to remove:");
         await removeFromCart(Number(pid));
         break;
       case 4:
-        console.log("Update product quantity");
+        {
+          const input = await cin.question("Enter id,new qty:");
+          const [id, qty] = input.split(",").map((item) => Number(item.trim()));
+          await updateQty(id, qty);
+        }
         break;
       case 5:
         console.log("See you later");
