@@ -1,3 +1,15 @@
-lab3/node_modules
-lab4/node_modules
-lab5/backend/node_modules
+# packages (run npm install to get them back)
+node_modules/
+
+# secrets
+.env
+
+# build output
+dist/
+
+# files created by the lab programs
+lab2/demo.txt
+
+# system files and logs
+.DS_Store
+*.log
