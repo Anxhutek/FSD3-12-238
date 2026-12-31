@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    image: student-api
+    ports:
+      - "3000:3000"
+    environment:
+      # "mongo" is the service name below, containers find each other by name
+      MONGO_URI: mongodb://mongo:27017/studentDB
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - student-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  student-data:
