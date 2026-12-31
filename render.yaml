@@ -1,0 +1,13 @@
+# Render Blueprint: deploys lab9 (Student Management System) as one Docker service
+services:
+  - type: web
+    name: student-management-system
+    runtime: docker
+    plan: free
+    rootDir: lab9
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI # MongoDB Atlas connection string, Render asks for it
+        sync: false

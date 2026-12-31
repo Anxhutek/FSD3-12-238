@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Colours of a college register: cloth cover, blue ink, ruled lines, red margin */
+@theme {
+  --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-cloth: #7b1e2e;
+  --color-ink: #1b2a52;
+  --color-ink-soft: #566286;
+  --color-rule: #c3d2e8;
+  --color-margin: #d9485f;
+  --color-desk: #e4eaf3;
+}
+
+@layer base {
+  body {
+    @apply bg-desk font-sans text-ink antialiased;
+  }
+  button {
+    @apply cursor-pointer disabled:cursor-default disabled:opacity-60;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply min-h-11 rounded-sm px-4 font-semibold;
+  }
+  /* inputs look like a ruled line to write on */
+  .field {
+    @apply min-h-11 w-full border-b-2 border-rule bg-transparent text-lg;
+  }
+  .field:focus {
+    @apply border-ink outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-margin;
+  }
+  /* unused lines at the end of the register page */
+  .blank-lines {
+    background-image:
+      linear-gradient(var(--color-margin), var(--color-margin)),
+      repeating-linear-gradient(transparent 0 calc(3.5rem - 1px), var(--color-rule) calc(3.5rem - 1px) 3.5rem);
+    background-size: 2px 100%, 100% 100%;
+    background-position: calc(3.25rem - 1px) 0, 0 0;
+    background-repeat: no-repeat;
+  }
+  dialog::backdrop {
+    background: rgb(27 42 82 / 0.55);
+  }
+}
