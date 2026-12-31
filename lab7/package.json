@@ -1,0 +1,14 @@
+{
+  "name": "lab7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MongoDB setup and CRUD on studentDB.students",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.js",
+    "crud": "node crud.js"
+  },
+  "dependencies": {
+    "mongodb": "^8.0.0"
+  }
+}
