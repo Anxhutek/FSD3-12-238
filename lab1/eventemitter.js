@@ -1,8 +1,7 @@
 import { EventEmitter } from "node:events";
 
-const login = (name, cb) => {
+const login = (name) => {
     console.log(`${name} logged in`);
-
 };
 
 const start = () => {
@@ -18,6 +17,22 @@ const checkout = (name) => {
 };
 
 const task =  new EventEmitter();
-task.on("greet", login);
 
-task.emit("greet", "anshu");
+// one event can have many listeners, they run in the order they were added
+task.on("greet", start);
+task.on("greet", login);
+task.on("greet", working);
+task.on("exit", checkout);
+
+// node eventemitter.js greet anshu  -> triggers only "greet"
+// node eventemitter.js exit anshu   -> triggers only "exit"
+// node eventemitter.js              -> triggers both
+const [eventName, name = "anshu"] = process.argv.slice(2);
+
+if (!eventName) {
+    task.emit("greet", name);
+    task.emit("exit", name);
+} else if (!task.emit(eventName, name)) {
+    // emit() returns false when no listener is registered
+    console.log(`No listener for "${eventName}". Use greet or exit`);
+}

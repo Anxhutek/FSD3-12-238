@@ -1,9 +1,10 @@
 import {EventEmitter} from 'events';
 
-const button = new EventEmitter();
+const form = new EventEmitter();
 
 form.on("submit", (uname, password) => {
-    console.log(`Form submitted by ${uname} with password ${password}`);
+    // never print a real password, only show its length
+    console.log(`Form submitted by ${uname} with password ${"*".repeat(password.length)}`);
 });
 
 form.emit("submit", "John", "password123");
