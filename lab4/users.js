@@ -6,7 +6,7 @@ let users=[
 
 let nextId = 3;
 
-export const getALLUsers = () => {
+export const getAllUsers = () => {
     return users;
 }
 
